@@ -16,6 +16,16 @@ local load_workspace = function(path)
   return workspace
 end
 
+local workspace_exists = function(wid)
+  for _, name in ipairs(wezterm.mux.get_workspace_names()) do
+    if name == wid then
+      return true
+    end
+  end
+
+  return false
+end
+
 M.load_all = function(workspaces_dir)
   for _, path in ipairs(wezterm.glob(workspaces_dir .. utils.separator .. "*.lua")) do
     local ok, workspace = pcall(load_workspace, path)
@@ -39,13 +49,16 @@ M.list = function()
   return labels
 end
 
-M.setup_workspace = function(wid, window)
+M.setup_workspace = function(wid)
+  local mux = wezterm.mux
   local workspace = workspaces[wid]
 
-  if workspace then
-    local mux_window = wezterm.mux.get_window(window:window_id())
-    workspace.setup(mux_window)
+  if workspace and not workspace_exists(wid) then
+    local tab, pane, window = mux.spawn_window({ workspace = wid })
+    workspace.setup(tab, pane, window)
   end
+
+  mux.set_active_workspace(wid)
 end
 
 return M

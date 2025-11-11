@@ -33,9 +33,9 @@ M.apply_to_config = function(wconfig)
     action = wezterm.action.InputSelector({
       title = "Select workspace",
       choices = manager.list(),
-      action = wezterm.action_callback(function(window, _, wid)
+      action = wezterm.action_callback(function(_, _, wid)
         if wid then
-          manager.setup_workspace(wid, window)
+          manager.setup_workspace(wid)
         end
       end),
     }),
