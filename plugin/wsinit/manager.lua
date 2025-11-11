@@ -1,10 +1,8 @@
 ---@type Wezterm
 local wezterm = require("wezterm")
+local utils = require("wsinit.utils")
 
 local M = {}
-
-local is_windows = wezterm.target_triple:find("windows") ~= nil
-local separator = is_windows and "\\" or "/"
 
 local workspaces = {}
 
@@ -19,11 +17,11 @@ local load_workspace = function(path)
 end
 
 M.load_all = function(workspaces_dir)
-  for _, path in ipairs(wezterm.glob(workspaces_dir .. separator .. "*.lua")) do
+  for _, path in ipairs(wezterm.glob(workspaces_dir .. utils.separator .. "*.lua")) do
     local ok, workspace = pcall(load_workspace, path)
 
     if ok then
-      local workspace_id = path:match("([^" .. separator .. "]+)%.lua$")
+      local workspace_id = path:match("([^" .. utils.separator .. "]+)%.lua$")
       workspaces[workspace_id] = workspace
     else
       wezterm.log_error("Failed to load workspace " .. path)

@@ -1,15 +1,12 @@
 ---@type Wezterm
 local wezterm = require("wezterm")
-
 local manager = require("wsinit.manager")
+local utils = require("wsinit.utils")
 
 local M = {}
 
-local is_windows = wezterm.target_triple:find("windows") ~= nil
-local separator = is_windows and "\\" or "/"
-
 local defaults = {
-  workspaces_dir = wezterm.config_dir .. separator .. "workspaces",
+  workspaces_dir = wezterm.config_dir .. utils.separator .. "workspaces",
   init_workspace_keys = {
     key = "w",
     mods = "LEADER",
