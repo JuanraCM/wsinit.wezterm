@@ -7,10 +7,10 @@ local M = {}
 local workspaces = {}
 
 local load_workspace = function(path)
-  local workspace = assert(loadfile(path))()
+  local workspace = assert(loadfile(path), "Failed to load workspace: " .. path)()
 
   if type(workspace) ~= "table" or type(workspace.setup) ~= "function" then
-    error("Invalid workspace file: " .. path)
+    error("Invalid workspace: " .. path)
   end
 
   return workspace
@@ -24,7 +24,7 @@ M.load_all = function(workspaces_dir)
       local workspace_id = path:match("([^" .. utils.separator .. "]+)%.lua$")
       workspaces[workspace_id] = workspace
     else
-      wezterm.log_error("Failed to load workspace " .. path)
+      wezterm.log_error(tostring(workspace))
     end
   end
 end
