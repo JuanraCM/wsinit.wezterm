@@ -15,7 +15,7 @@ A WezTerm plugin that provides a simple and flexible way to manage and initializ
 Install `wsinit.wezterm` by requiring it in your `wezterm.lua` configuration file:
 
 ```lua
-local wsinit = require("https://github.com/JuanraCM/wsinit.wezterm")
+local wsinit = wezterm.plugin.require("https://github.com/JuanraCM/wsinit.wezterm")
 ```
 
 ## Configuration
@@ -67,7 +67,7 @@ return {
     -- You can create as many tabs and panes as needed
     -- Example: Create a split pane
     local new_tab = window:spawn_tab({ cwd = "/path/to/another/project" })
-    new_tab:pane():split({ direction = "Right" })
+    new_tab:active_pane():split({ direction = "Right" })
   end,
 }
 ```
