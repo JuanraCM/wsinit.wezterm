@@ -4,6 +4,8 @@ A WezTerm plugin that provides a simple and flexible way to manage and initializ
 
 `wsinit.wezterm` requires the [WezTerm](https://wezterm.org/) terminal emulator.
 
+<video src="https://github.com/user-attachments/assets/c1b985ed-545e-43bc-b3e0-5f5b340fc823"></video>
+
 ## Features
 
 - Define workspace configurations in separate Lua files.
