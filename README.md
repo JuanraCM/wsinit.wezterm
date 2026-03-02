@@ -1,4 +1,4 @@
-# `wsinit.wezterm`
+# wsinit.wezterm [![Mentioned in Awesome WezTerm](https://awesome.re/mentioned-badge.svg)](https://github.com/michaelbrusegard/awesome-wezterm)
 
 A WezTerm plugin that provides a simple and flexible way to manage and initialize workspace configurations.
 
