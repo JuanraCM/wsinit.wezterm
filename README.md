@@ -20,6 +20,15 @@ Install `wsinit.wezterm` by requiring it in your `wezterm.lua` configuration fil
 local wsinit = wezterm.plugin.require("https://github.com/JuanraCM/wsinit.wezterm")
 ```
 
+### Type Support
+
+For enhanced development experience (autocompletion, type checking), you can use [wezterm-types](https://github.com/DrKJeff16/wezterm-types). This provides type definitions for `wsinit.wezterm`:
+
+```lua
+---@type WsInit
+local wsinit = wezterm.plugin.require("https://github.com/JuanraCM/wsinit.wezterm")
+```
+
 ## Configuration
 
 This plugin ships with a default configuration that can be customized through the `wsinit.setup({ ... })` function.
